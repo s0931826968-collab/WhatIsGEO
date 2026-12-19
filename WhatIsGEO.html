@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>什麼是 GEO</title>
+<meta name="claude:search" content="介紹生成式引擎最佳化（GEO）的中文單頁網站。說明 GEO 的定義、AI 搜尋的四步架構、與 SEO 的差別、寫作方法的實驗數據、限制與常見問題。讀者可以逐步操作流程圖、切換段落寫法，並標出本頁使用的 GEO 技巧。畫面為朱紅、黑、白三色。Generative Engine Optimization explainer.">
+<meta name="description" content="GEO（生成式引擎最佳化）是調整網頁內容，讓 AI 生成答案時更容易採用並引用的方法。本頁說明它的架構、做法與限制。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0d0d0d,#f7f1ee);--soft:light-dark(#55504d,#b9aea9);--line:light-dark(#d9d4d1,#3a302c);--red:#ff4a1c;--hot:light-dark(#c22d05,#ff7a55);--tint:light-dark(#fff0eb,#2a1510)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}ol,ul{padding:0;list-style:none}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;font-weight:900;word-break:auto-phrase}
+h3{font-size:20px;line-height:1.4;font-weight:900}
+.num{font-family:"Sofia Sans Condensed","Noto Sans TC",sans-serif;font-weight:800}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{max-width:40em;margin-top:14px}.small{font-size:14.5px;color:var(--soft)}
+a{color:var(--hot);text-underline-offset:3px}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.3;min-height:44px;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid #2b6bff;outline-offset:2px}
+/* 標註模式 */
+[data-geo]{position:relative}
+.anno [data-geo]{outline:3px solid #2b6bff;outline-offset:6px}
+.anno [data-geo]::before{content:"GEO 技巧：" attr(data-geo);display:table;background:#2b6bff;color:#fff;font:700 14px/1.5 "Noto Sans TC",sans-serif;padding:3px 10px;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:#0d0d0d;color:#fff;display:flex;align-items:center;gap:20px;padding:6px max(5vw,16px)}
+nav .scroll{display:flex;gap:20px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;flex:none;line-height:44px;font-size:16px}nav a:hover{text-decoration:underline}
+#mark{flex:none;background:#fff;color:#0d0d0d;border:0;padding:0 14px;font-size:15px}
+#mark[aria-pressed=true]{background:#2b6bff;color:#fff}
+</style>
+<nav aria-label="主選單">
+ <div class="scroll"><a href="#what">定義</a><a href="#how">架構</a><a href="#seo">和 SEO 的差別</a><a href="#write">寫法</a><a href="#limits">限制</a><a href="#faq">常見問題</a></div>
+ <button id="mark" aria-pressed="false">標出 GEO 技巧</button>
+</nav>
+<main>
+<style>
+.hero{background:var(--red);color:#0d0d0d;padding-block:clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+h1{font-size:clamp(38px,5vw,52px);line-height:1.1;font-weight:900}
+.hero .def{font-size:20px;line-height:1.7;margin-top:20px;font-weight:700}
+.hero .more{margin-top:14px}
+.fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:14px}
+.ask{grid-column:1/-1;background:#fff;padding:12px 18px;font-weight:700;border:3px solid #0d0d0d}
+.src{display:grid;gap:8px;align-content:center}
+.src li{background:#fff;padding:9px 12px;font-size:15px;line-height:1.45;display:flex;gap:10px;margin-right:34px}
+.src li b{font-size:20px;line-height:1.1}
+.src .used{margin-right:0;font-weight:700}
+.src li:not(.used){background:#ffb7a3}
+.ans{background:#0d0d0d;color:#fff;padding:22px 20px;font-size:16px;display:grid;gap:12px;align-content:center}
+.ans h3{font-size:17px}
+.ans sup{background:var(--red);color:#0d0d0d;font:800 15px/1 "Sofia Sans Condensed",sans-serif;padding:2px 6px;margin-left:3px;vertical-align:2px}
+.ask,.src li,.ans,.ans sup{transition:opacity .25s}
+.fig[data-s="1"] :is(.src li,.ans),.fig[data-s="2"] .ans,.fig[data-s="3"] .src li:not(.used),.fig[data-s="4"] .src li:not(.used){opacity:.22}
+.fig[data-s="3"] .ans sup{opacity:.15}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border:3px solid #0d0d0d}
+.steps button{background:transparent;color:#0d0d0d;border:0;border-left:3px solid #0d0d0d;padding:8px 4px}.steps button:first-child{border-left:0}
+.steps button[aria-pressed=true]{background:#0d0d0d;color:#fff}
+#say{margin-top:12px;font-size:16px;min-height:3.5em}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fig{grid-template-columns:minmax(0,1fr)}.src li{margin-right:26px}.ans{margin-top:-6px}}
+</style>
+<header class="band hero" id="what"><div class="in">
+ <div>
+  <h1>什麼是 GEO？</h1>
+  <p class="def" data-geo="開頭直接回答問題">GEO（Generative Engine Optimization，生成式引擎最佳化）是調整網頁內容，讓 AI 在生成答案時更容易採用並引用它的方法。</p>
+  <p class="more">ChatGPT、Gemini、Perplexity 這類服務能搜尋網頁，再把資料整理成一段答案。讀者可能不會逐一點開網頁，所以「有沒有被 AI 引用」成為新的曝光方式。</p>
+ </div>
+ <figure>
+  <div class="fig" id="fig">
+   <div class="ask">提問：什麼是 GEO？<span style="float:right;font-weight:400;font-size:14.5px">示意圖</span></div>
+   <ol class="src">
+    <li><b class="num">1</b>堆滿關鍵字的部落格</li>
+    <li class="used"><b class="num">2</b>開頭就寫清楚定義的說明頁</li>
+    <li><b class="num">3</b>只有部分相關的新聞</li>
+    <li class="used"><b class="num">4</b>附實驗數據的報告</li>
+    <li class="used"><b class="num">5</b>註明出處的教學文章</li>
+   </ol>
+   <div class="ans"><h3>AI 的回答</h3><p>GEO 是讓內容更容易被 AI 採用的方法<sup>2</sup>。</p><p>有實驗顯示，部分寫法能提高能見度<sup>4</sup>，常見做法是補上來源與數據<sup>5</sup>。</p></div>
+  </div>
+  <div class="steps" id="steps"><button data-s="1">提問</button><button data-s="2">檢索</button><button data-s="3">生成</button><button data-s="4">引用</button></div>
+  <figcaption id="say" aria-live="polite">依序點選四個步驟，看 AI 如何從問題走到答案。</figcaption>
+ </figure>
+</div></header>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
+.flow li{padding:18px 22px 4px 0}.flow li+li{padding-left:22px;border-left:1px solid var(--line)}
+.flow p{margin-top:8px}.flow .do{color:var(--hot);font-weight:700}
+.bone{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,76px);align-items:center}
+.page li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 18px;background:var(--tint);margin-bottom:6px}
+.page li:first-child{background:var(--red);color:#0d0d0d}
+.page b{font-weight:900}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:nth-child(3){padding-left:0;border-left:0}.bone{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.flow li,.flow li+li{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}.page li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="how"><div class="in">
+ <h2 data-geo="標題直接寫成讀者會問的問題">GEO 的架構是什麼？</h2>
+ <p class="lead">可以從兩個角度看：一是 AI 產生答案的流程，二是一篇適合被引用的文章該有的結構。</p>
+ <div data-geo="把流程拆成可以單獨引用的步驟" style="margin-top:34px"><ol class="flow">
+  <li><h3>提問</h3><p>AI 判斷問題的意思，並決定要不要上網搜尋。</p><p class="do">先想清楚讀者會怎麼問</p></li>
+  <li><h3>檢索</h3><p>系統找出相關網頁並排序，只留下少數幾篇。</p><p class="do">讓網頁能被抓取，內容切題</p></li>
+  <li><h3>生成</h3><p>AI 閱讀留下的內容，重新組織成一段答案。</p><p class="do">提供明確、可以查證的內容</p></li>
+  <li><h3>引用</h3><p>答案附上來源連結，讀者可以回頭查看原文。</p><p class="do">讓每段話單獨看也能懂</p></li>
+ </ol></div>
+ <div class="bone">
+  <div><h3 style="font-size:26px">一篇 GEO 文章的骨架</h3><p class="lead">這是整理自現有研究與寫作實務的建議順序，不是官方規格。核心原則只有一個：讓讀者和 AI 都能快速找到答案，並且查得到根據。</p></div>
+  <ol class="page">
+   <li><b>直接回答</b><span>前一兩句就說出結論或定義</span></li>
+   <li><b>具體證據</b><span>用數字、比較或實例支持說法</span></li>
+   <li><b>可查的來源</b><span>寫明作者、年份，附上連結</span></li>
+   <li><b>清楚的分段</b><span>一段只談一件事，標題說明重點</span></li>
+   <li><b>條件與限制</b><span>說明在什麼情況下不適用</span></li>
+   <li><b>更新日期</b><span>讓人知道資訊有多新</span></li>
+  </ol>
+ </div>
+</div></section>
+
+<style>
+#seo{background:#0d0d0d;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:15px 18px 15px 0;border-bottom:1px solid #4a4340}
+thead th{font-size:20px;font-weight:900;border-bottom:4px solid #fff}thead th:last-child{color:var(--red);border-color:var(--red)}
+tbody th{width:8em}
+#seo .lead{color:#d9d2ce}
+@media(max-width:600px){th,td{padding:11px 10px 11px 0;font-size:15px}tbody th{width:4.6em}thead th{font-size:17px}}
+</style>
+<section class="band" id="seo"><div class="in">
+ <h2>GEO 和 SEO 有什麼不同？</h2>
+ <p class="lead" data-geo="一句話就能說完差異，方便引用">SEO（搜尋引擎最佳化）爭取的是搜尋排名，GEO 爭取的是被 AI 寫進答案。兩者互補，因為網頁通常要先被搜尋到，才有機會被引用。</p>
+ <div data-geo="用表格整理比較，欄位意義明確" style="margin-top:28px"><table>
+  <thead><tr><th>比較</th><th>SEO</th><th>GEO</th></tr></thead>
+  <tbody>
+  <tr><th>目標</th><td>排名更前面，吸引點擊</td><td>被 AI 採用並列為來源</td></tr>
+  <tr><th>競爭單位</th><td>多半是整個網頁</td><td>常是一段話或一項數據</td></tr>
+  <tr><th>常見做法</th><td>關鍵字、反向連結、網站速度</td><td>直接回答、數據、引述、來源</td></tr>
+  <tr><th>看什麼指標</th><td>排名、點擊率、流量</td><td>引用率、引用位置、答案占比</td></tr>
+  <tr><th>穩定度</th><td>會變動，但較容易追蹤</td><td>同一題重問，結果可能不同</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.bars{margin-top:32px;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:center;line-height:1.3}
+.bars i{display:flex;align-items:center;justify-content:flex-end;height:36px;background:var(--line);color:var(--ink);font-style:normal;font-size:21px;padding-right:10px}
+.bars .top i{background:var(--red);color:#0d0d0d}.bars .base i{background:var(--ink);color:var(--bg)}.bars .top,.bars .base{font-weight:700}
+.try{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);margin-top:clamp(48px,6vw,76px);gap:clamp(24px,4vw,56px)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tabs button{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:6px 14px}
+#tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.paper{background:var(--tint);padding:clamp(20px,3vw,36px);min-height:250px}
+.paper p:first-child{font-size:20px;line-height:1.8}.paper p+p{margin-top:16px}
+.paper mark{background:var(--red);color:#0d0d0d;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(max-width:800px){.try{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bars li{grid-template-columns:6.5em minmax(0,1fr);gap:10px;font-size:15px}}
+</style>
+<section class="band" id="write"><div class="in">
+ <h2>哪些寫法比較容易被 AI 採用？</h2>
+ <p class="lead" data-geo="用具體數據回答，並說明出處與測量方式">在 2024 年的 GEO 研究中，加入專家引述的效果最好，能見度分數從 19.3 升到 27.2；堆砌關鍵字則降到 17.7，比不改寫還差。</p>
+ <ol class="bars" id="bars" aria-label="各種寫法的能見度分數"></ol>
+ <p class="small" style="margin-top:14px;max-width:52em">分數是「依位置調整的字數占比」，也就是來源內容在 AI 答案中占多少、出現得多前面，不等於引用率。測試使用 GPT-3.5 Turbo，每題固定提供 5 個來源。資料：<a href="https://arxiv.org/abs/2311.09735">Aggarwal 等人，KDD 2024</a>，表 1。</p>
+ <div class="try">
+  <div><h3 style="font-size:26px">同一句話，換個寫法</h3><p class="lead">選一種寫法，看看段落怎麼改變。標色處是新增或改寫的內容。</p>
+  <div id="tabs"></div></div>
+  <div class="paper" aria-live="polite"><p id="text"></p><p class="small" id="why"></p></div>
+ </div>
+</div></section>
+
+<style>
+#limits{background:var(--tint)}
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,52px);margin-top:30px}
+.lim li{border-top:4px solid var(--red);padding-top:14px}.lim p{margin-top:8px}
+@media(max-width:800px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="limits"><div class="in">
+ <h2>做了 GEO，就一定會被引用嗎？</h2>
+ <p class="lead" data-geo="主動寫出限制，不誇大效果">不一定。目前的證據多半來自受控實驗，還沒有一種技巧被證實能在各個 AI 平台上長期穩定有效。</p>
+ <ul class="lim">
+  <li><h3>「提高 40%」有前提</h3><p>這是在固定 5 個來源的實驗裡，某一項指標的相對增幅，不是流量保證。</p></li>
+  <li><h3>改寫可能有反效果</h3><p>有測試發現，只改寫內文反而讓網頁進入前 20 名的機會減少約 9%，最終被引用減少約 6%。</p></li>
+  <li><h3>不能拿來包裝假資訊</h3><p>看起來有憑有據，不代表內容是真的。數據、引述和來源都必須真實可查。</p></li>
+ </ul>
+ <p class="small" style="margin-top:24px">前兩點整理自 <a href="https://arxiv.org/pdf/2607.14035">Martinez 的 GEO 文獻回顧，2026</a>，該文為預印本。</p>
+</div></section>
+
+<style>
+#faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+dt{font-weight:900;font-size:20px;line-height:1.5;border-top:1px solid var(--line);padding-top:18px}dd{padding:6px 0 20px;max-width:42em}
+@media(max-width:800px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--red);color:#0d0d0d}footer a{color:#0d0d0d}
+footer .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px}
+footer li{margin-top:10px}
+@media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="in">
+ <h2>常見問題</h2>
+ <dl data-geo="一問一答，每個答案單獨看也完整">
+  <dt>GEO 會取代 SEO 嗎？</dt><dd>不會。AI 搜尋通常仍要先找到網頁，才能引用內容，所以網頁能被抓取、內容切題依然重要。GEO 是在這個基礎上，讓內容更容易被採用。</dd>
+  <dt>GEO 和 AEO 一樣嗎？</dt><dd>兩者很接近，常被混用。AEO（Answer Engine Optimization，答案引擎最佳化）著重讓內容成為直接答案；GEO 著重讓內容被生成式 AI 採用與引用。</dd>
+  <dt>怎麼測量 GEO 的效果？</dt><dd>準備一組固定問題，對 AI 重複提問，記錄目標網頁被引用的次數。引用率等於引用目標網頁的回答數，除以有效回答總數。因為每次答案可能不同，不能只問一次。</dd>
+  <dt>這個網頁本身有用 GEO 嗎？</dt><dd>有。按右上角的「標出 GEO 技巧」，就能看到本頁用了哪些寫法。本頁也加入了 FAQ 結構化資料，幫助機器辨識問答，但這同樣不保證會被引用。</dd>
+ </dl>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+ <div data-geo="列出可以查證的來源"><h3>資料來源</h3><ul>
+  <li>Aggarwal, P. 等人（2024）。<a href="https://arxiv.org/abs/2311.09735">GEO: Generative Engine Optimization</a>。KDD 2024。</li>
+  <li>Martinez, O.（2026）。<a href="https://arxiv.org/pdf/2607.14035">Optimizing Visibility in Generative Engines: A Critical Survey of Generative Engine Optimization (2023-2026)</a>。arXiv 預印本。</li></ul></div>
+ <div data-geo="標示更新日期"><h3>最後更新</h3><p style="margin-top:10px">2026 年 12 月 19 日</p></div>
+</div></footer>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-Hant-TW","dateModified":"2026-12-19","mainEntity":[{"@type": "Question", "name": "GEO 會取代 SEO 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。AI 搜尋通常仍要先找到網頁，才能引用內容，所以網頁能被抓取、內容切題依然重要。GEO 是在這個基礎上，讓內容更容易被採用。"}}, {"@type": "Question", "name": "GEO 和 AEO 一樣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "兩者很接近，常被混用。AEO（Answer Engine Optimization，答案引擎最佳化）著重讓內容成為直接答案；GEO 著重讓內容被生成式 AI 採用與引用。"}}, {"@type": "Question", "name": "怎麼測量 GEO 的效果？", "acceptedAnswer": {"@type": "Answer", "text": "準備一組固定問題，對 AI 重複提問，記錄目標網頁被引用的次數。引用率等於引用目標網頁的回答數，除以有效回答總數。因為每次答案可能不同，不能只問一次。"}}, {"@type": "Question", "name": "這個網頁本身有用 GEO 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "有。按右上角的「標出 GEO 技巧」，就能看到本頁用了哪些寫法。本頁也加入了 FAQ 結構化資料，幫助機器辨識問答，但這同樣不保證會被引用。"}}]}</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('mark').onclick=e=>{const on=document.body.classList.toggle('anno');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'關閉標註':'標出 GEO 技巧'};
+const say={1:'提問：AI 先理解問題，再決定是否需要上網搜尋。',2:'檢索：系統找出幾篇候選網頁。沒有進入這一步的網頁，就沒有機會被引用。',3:'生成：AI 從候選內容中挑選有用的部分，寫成新的答案。這是 GEO 最獨特的戰場。',4:'引用：答案標上來源編號。這裡引用了 2、4、5，沒有引用 1 和 3。'};
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+press($('steps'),null);
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('steps'),b);$('fig').dataset.s=b.dataset.s;$('say').textContent=say[b.dataset.s]};
+const rows=[['加入專家引述',27.2,'top'],['加入統計數據',25.2,'top'],['提升文句流暢',24.7,''],['註明來源',24.6,'top'],['使用專業術語',22.7,''],['簡化用語',22.0,''],['加強權威語氣',21.3,''],['使用獨特詞彙',20.5,''],['不改寫',19.3,'base'],['堆砌關鍵字',17.7,'']];
+$('bars').innerHTML=rows.map(([n,v,c])=>`<li class="${c}"><span>${n}</span><i class="num" style="width:${v/27.2*100}%">${v.toFixed(1)}</i></li>`).join('');
+const v=[
+['原文','GEO 很有用，可以讓網站更容易被 AI 看到，很多人都開始重視。','說法籠統，沒有定義，也沒有根據。'],
+['直接回答','<mark>GEO 是調整網頁內容，讓 AI 更容易採用並引用它的方法。</mark>','第一句就說明 GEO 是什麼，單獨引用也看得懂。'],
+['加入數據','GEO 是調整網頁內容，讓 AI 更容易採用並引用它的方法。<mark>在一項實驗中，加入專家引述後，能見度分數從 19.3 升到 27.2。</mark>','用可以比較的數字，取代「很有用」。'],
+['加入來源','GEO 是調整網頁內容，讓 AI 更容易採用並引用它的方法。在一項實驗中，加入專家引述後，能見度分數從 19.3 升到 27.2<mark>（Aggarwal 等人，KDD 2024）</mark>。','讀者能找到原始研究，自行確認數字。'],
+['堆砌關鍵字','<mark>GEO、GEO 教學、GEO 優化、GEO 推薦！</mark>想了解 GEO 優化，就看 GEO 教學。<mark>GEO 優化推薦 GEO。</mark>','反面示範：關鍵字很多，卻沒有回答任何問題。']];
+$('tabs').innerHTML=v.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+const pick=i=>{press($('tabs'),$('tabs').children[i]);$('text').innerHTML=v[i][1];$('why').textContent=v[i][2]};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};pick(3);
+}
+</script>
+</body>
+</html>
