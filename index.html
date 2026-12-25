@@ -282,15 +282,59 @@ tbody th{width:8em}
 .todo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px}
 .todo li{border-top:1px solid var(--soft);padding:14px 0}
 @media(max-width:760px){.code,.todo{grid-template-columns:minmax(0,1fr)}}
+
+/* Agent 示意：外觀相同，但語意與操作能力不同 */
+.anno .agent-demo[data-geo]::before{content:"Agent 友善技巧：" attr(data-geo)}
+.agent-demo{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+.agent-demo article{gap:16px;min-width:0}
+.agent-demo .agent-example{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;background:var(--tint);border:1px solid var(--line)}
+.agent-demo .fake-btn,.agent-demo .demo-btn{margin:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.agent-demo .agent-caption{font-size:14px;font-weight:700;color:var(--soft)}
+.agent-demo .agent-inspect{margin:0;border-top:1px solid var(--line);font-size:16px}
+.agent-demo .agent-inspect>div{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.agent-demo .agent-inspect dt{font-weight:700;color:var(--soft);padding:0;border:0}
+.agent-demo .agent-inspect dd{margin:0;padding:0;overflow-wrap:anywhere}
+.agent-demo .agent-inspect code{font-size:.9em}
+.agent-demo .agent-no{color:var(--soft);font-weight:900}
+.agent-demo .agent-yes{color:var(--hot);font-weight:900}
+.agent-demo .agent-feedback{margin-top:auto;padding:12px 14px;background:var(--tint);border-left:4px solid var(--ink);font-size:15px;min-height:4.6em}
+.agent-demo article+article .agent-feedback{border-color:var(--hot)}
+.agent-demo .agent-feedback[data-done=true]{border-color:var(--hot);font-weight:700}
+.agent-summary{border-left:4px solid var(--hot);padding:12px 16px;font-weight:700;margin-top:-8px}
+@media(max-width:760px){.agent-demo{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band tint" id="usable"><div class="in">
  <h2>策略二：讓 AI Agent 用得了網站</h2>
  <p class="lead" data-geo="說明原理，再給做法">假設 AI 要在乙商店找到「加入購物車」按鈕。就像人需要看清楚指示牌，AI 也需要能辨識畫面上的元件。不同 AI Agent 可能透過以下方式認識網頁：螢幕截圖、原始 HTML，以及無障礙樹。無障礙樹是瀏覽器整理出的元件清單，記錄每個元件的角色、名稱和狀態。</p>
- <div class="before-after agent-demo"><article><h3>看起來像按鈕</h3><span class="fake-btn">加入購物車</span><p>畫面有文字，但如果沒有提供正確角色與操作行為，Agent 不一定知道它能做什麼。</p></article><article><h3>明確的按鈕</h3><button id="demo-cart" class="demo-btn" type="button">加入購物車（示意）</button><p id="cart-status" role="status">可辨識為按鈕，可用鍵盤操作。這只是示範，沒有真實購物行為。</p></article></div>
+ <div class="before-after agent-demo" data-geo="提供正確的按鈕角色、名稱、操作與結果回饋">
+  <article>
+   <h3>優化前｜看起來像按鈕</h3>
+   <div class="agent-example"><span class="fake-btn">加入購物車</span><span class="agent-caption">試著點橘色文字：不會有反應</span></div>
+   <dl class="agent-inspect" aria-label="未優化元件的資訊">
+    <div><dt>元件類型</dt><dd><code>&lt;span&gt;</code> 普通文字</dd></div>
+    <div><dt>按鈕角色</dt><dd><span class="agent-no">✕ 未提供</span>（只是文字）</dd></div>
+    <div><dt>可辨識名稱</dt><dd>看得到文字，但沒有按鈕名稱</dd></div>
+    <div><dt>操作能力</dt><dd><span class="agent-no">✕ 無法觸發</span>（未設定點擊行為）</dd></div>
+   </dl>
+   <p class="agent-feedback"><strong>操作回饋：</strong>沒有反應。Agent 即使看得到文字，也不一定知道這是可以操作的元件。</p>
+  </article>
+  <article>
+   <h3>優化後｜明確的按鈕</h3>
+   <div class="agent-example"><button id="demo-cart" class="demo-btn" type="button">加入購物車</button><span class="agent-caption">試著點橘色按鈕：下方會顯示結果</span></div>
+   <dl class="agent-inspect" aria-label="優化後元件的資訊">
+    <div><dt>元件類型</dt><dd><code>&lt;button&gt;</code> 原生按鈕</dd></div>
+    <div><dt>按鈕角色</dt><dd><span class="agent-yes">✓ 已提供</span>（按鈕）</dd></div>
+    <div><dt>可辨識名稱</dt><dd><span class="agent-yes">✓ 加入購物車</span></dd></div>
+    <div><dt>操作能力</dt><dd><span class="agent-yes">✓ 可觸發</span>（點擊或鍵盤操作）</dd></div>
+   </dl>
+   <p id="cart-status" class="agent-feedback" role="status"><strong>操作回饋：</strong>等待操作。點擊上方按鈕即可看到示意結果。</p>
+  </article>
+ </div>
+ <p class="agent-summary">重點：兩個橘色元件外觀看起來相同，但右邊讓瀏覽器明確知道「這是什麼、叫什麼、能做什麼」。本區為瀏覽器互動示意，並非實際 AI Agent 測試，也不保證所有 Agent 都能成功操作。</p>
  <details class="research-details"><summary>展開技術原理：HTML 程式碼對照</summary><div data-geo="用實際程式碼對照" style="margin-top:30px"><div class="code" style="margin-top:0">
-  <div><h3>較難辨識</h3><pre>&lt;div class="btn"&gt;
+  <div><h3>較難辨識</h3><pre>&lt;span class="fake-btn"&gt;
   加入購物車
-&lt;/div&gt;</pre><p class="sees">無障礙樹：一段文字，沒有按鈕角色</p></div>
+&lt;/span&gt;</pre><p class="sees">無障礙樹：普通文字，沒有按鈕角色</p></div>
   <div><h3>容易辨識</h3><pre>&lt;button type="button"&gt;
   加入購物車
 &lt;/button&gt;</pre><p class="sees">無障礙樹：按鈕，名稱是「加入購物車」</p></div>
@@ -407,7 +451,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)
 <script>
 {
 const $=id=>document.getElementById(id);
-$('demo-cart').addEventListener('click',()=>{$('cart-status').textContent='示意操作成功：已辨識並點擊按鈕。沒有商品被加入真實購物車。'});
+$('demo-cart').addEventListener('click',()=>{const status=$('cart-status');status.dataset.done='true';status.textContent='✓ 操作成功（示意）：按鈕已觸發，瀏覽器收到點擊事件。沒有商品被加入真實購物車。'});
 const results={baseline:{name:'未優化',pwc:24.1,si:24.7},quote:{name:'加入可信引述',pwc:29.1,si:32.1},stats:{name:'加入統計數據',pwc:26.2,si:33.9},keyword:{name:'堆砌關鍵字',pwc:21.9,si:28.1}};
 let mode='pwc',method='quote';
 const signed=(n,digits)=> (n>0?'+':'')+n.toFixed(digits);
